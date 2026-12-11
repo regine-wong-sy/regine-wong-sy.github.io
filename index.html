@@ -245,6 +245,28 @@
                 font: 700 0.66rem var(--tiny);
                 color: var(--ink);
             }
+            .chip {
+                position: relative;
+            }
+            .chip::after {
+                content: attr(data-name);
+                position: absolute;
+                bottom: calc(100% + 8px);
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 4px 8px;
+                background: var(--ink);
+                color: #fff;
+                font: 700 0.72rem var(--tiny);
+                white-space: nowrap;
+                pointer-events: none;
+                opacity: 0;
+                z-index: 5;
+            }
+            .chip:hover::after,
+            .chip:focus::after {
+                opacity: 1;
+            }
             .edu {
                 display: grid;
                 gap: 10px;
@@ -529,6 +551,13 @@
             .shot .slide[hidden] {
                 display: none;
             }
+            .shot.room iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
             .shot.car {
                 background: #14141c;
             }
@@ -555,7 +584,7 @@
             }
             .write {
                 display: grid;
-                grid-template-columns: 92px 1fr;
+                grid-template-columns: minmax(92px, max-content) 1fr;
                 gap: 6px 14px;
                 margin: 0 0 14px;
             }
@@ -584,6 +613,7 @@
             }
             .plinks a {
                 text-decoration: none;
+                white-space: normal; /* long download labels wrap on phones */
             }
 
             /* demo */
@@ -663,6 +693,12 @@
                 top: 410px;
                 width: 34%;
             }
+            #w-now {
+                --w: min(72%, 900px);
+                left: calc(50% - var(--w) / 2);
+                top: 1300px;
+                width: var(--w);
+            }
             #w-proj {
                 left: 1%;
                 top: 1100px;
@@ -740,6 +776,7 @@
                 }
                 .pf-track,
                 .scene,
+                #w-now,
                 #w-proj {
                     scroll-snap-align: start;
                 }
@@ -966,7 +1003,7 @@
                 <div class="scene" id="sSkills">
                 <p class="label">skills</p>
                 <div class="skills" aria-label="Skills">
-                    <span class="chip" style="--c1: #2a4dff; --c2: #8fb0ff" title="C++">
+                    <span class="chip" style="--c1: #2a4dff; --c2: #8fb0ff" data-name="C++" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
@@ -974,7 +1011,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #6a1fb8; --c2: #d6a6ff" title="C">
+                    <span class="chip" style="--c1: #6a1fb8; --c2: #d6a6ff" data-name="C" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
@@ -982,7 +1019,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #68217a; --c2: #c9a0e0" title="C#">
+                    <span class="chip" style="--c1: #68217a; --c2: #c9a0e0" data-name="C#" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
@@ -990,7 +1027,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #d63c86; --c2: #ffb3d4" title="OpenGL">
+                    <span class="chip" style="--c1: #d63c86; --c2: #ffb3d4" data-name="OpenGL" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opengl/opengl-original.svg"
@@ -998,10 +1035,10 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #0f8a6a; --c2: #9be5cf" title="GLSL">
+                    <span class="chip" style="--c1: #0f8a6a; --c2: #9be5cf" data-name="GLSL" tabindex="0">
                         <span>GLSL</span>
                     </span>
-                    <span class="chip" style="--c1: #d98a00; --c2: #ffe08a" title="Python">
+                    <span class="chip" style="--c1: #d98a00; --c2: #ffe08a" data-name="Python" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
@@ -1009,7 +1046,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #00859b; --c2: #8fe3f0" title="Go">
+                    <span class="chip" style="--c1: #00859b; --c2: #8fe3f0" data-name="Go" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg"
@@ -1017,7 +1054,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #2a2a33; --c2: #a3a2ae" title="Git">
+                    <span class="chip" style="--c1: #2a2a33; --c2: #a3a2ae" data-name="Git" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
@@ -1025,7 +1062,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #1b74c9; --c2: #a9d4ff" title="Visual Studio">
+                    <span class="chip" style="--c1: #1b74c9; --c2: #a9d4ff" data-name="Visual Studio" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg"
@@ -1033,7 +1070,7 @@
                             />
                         </span>
                     </span>
-                    <span class="chip" style="--c1: #2a2a33; --c2: #a3a2ae" title="Unity">
+                    <span class="chip" style="--c1: #2a2a33; --c2: #a3a2ae" data-name="Unity" tabindex="0">
                         <span>
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg"
@@ -1063,6 +1100,33 @@
                 </div>
                 </div>
             </section>
+
+            <article class="win raised" id="w-now">
+                <div class="titlebar">
+                    <h2>CURRENTLY WORKING ON</h2>
+                    <button class="x raised" type="button" aria-label="Minimise">✕</button>
+                </div>
+                <div class="pane sunken project">
+                    <h3>A Beautiful Dream</h3>
+                    <div class="meta">Unity &middot; C# &middot; in progress</div>
+                    <div class="shot sunken room" id="room">
+                        <button class="btn raised" type="button" id="room-enter">
+                            Enter my room (about 70 MB)
+                        </button>
+                    </div>
+                    <p class="cap">
+                        Needs a keyboard and mouse. Click inside to look around, press E to
+                        interact and Esc to get your mouse back.
+                    </p>
+                    <p>
+                        My own bedroom in 3D that you can walk around, with posters that open into
+                        photos and videos, doors that swing and music to switch on.
+                    </p>
+                    <div class="plinks">
+                        <a class="btn raised" href="room/" target="_blank" rel="noopener">Open in a new tab &nearr;</a>
+                    </div>
+                </div>
+            </article>
 
             <article class="win raised" id="w-photo">
                 <div class="titlebar">
@@ -1770,7 +1834,7 @@
                             <b>Looking for: SWE internship, Summer 2027.</b>
                         </p>
                         <p>
-                            Based in Singapore (UTC+8), keen on New York or remote US. Engine,
+                            Based in Singapore (UTC+8). Engine,
                             tools, graphics or backend.
                         </p>
                         <div class="row">
@@ -1792,6 +1856,7 @@
                 const names = {
                     'w-photo': 'meet-regine',
                     'w-social': 'socials',
+                    'w-now': 'working_on',
                     'w-proj': 'projects',
                     'w-demo': 'nav_demo',
                     'w-also': 'also_built',
@@ -1809,21 +1874,25 @@
                         desk.style.minHeight = '';
                         return;
                     }
-                    const proj = document.getElementById('w-proj');
-                    if (!proj.dataset.moved)
-                        proj.style.top =
-                            document.querySelector('.printed').offsetTop +
-                            document.querySelector('.printed').offsetHeight +
-                            40 +
-                            'px';
-                    // keep the right-hand windows beside the projects as the scenes grow
-                    [
-                        ['w-also', 150],
-                        ['w-status', 440],
-                    ].forEach(([id, off]) => {
+                    const place = (id, top, above) => {
                         const w = document.getElementById(id);
-                        if (!w.dataset.moved) w.style.top = proj.offsetTop + off + 'px';
-                    });
+                        if (w.dataset.moved) return;
+                        const a = above && document.getElementById(above);
+                        if (a && !a.hidden && !a.dataset.moved)
+                            top = Math.max(top, a.offsetTop + a.offsetHeight + 24);
+                        w.style.top = top + 'px';
+                    };
+                    // stack the right-hand windows so none opens on top of another's text
+                    place('w-social', 410, 'w-photo');
+                    place('w-demo', 780, 'w-social');
+                    // the big window follows education, and the projects follow it
+                    const printed = document.querySelector('.printed');
+                    const intro = printed.offsetTop + printed.offsetHeight + 40;
+                    place('w-now', intro, 'w-demo');
+                    place('w-proj', intro, 'w-now');
+                    const proj = document.getElementById('w-proj');
+                    place('w-also', proj.offsetTop + 150, 'w-now');
+                    place('w-status', proj.offsetTop + 440, 'w-also');
                     let max = 0;
                     [...wins, document.querySelector('.printed')].forEach((el) => {
                         if (!el.hidden) max = Math.max(max, el.offsetTop + el.offsetHeight);
@@ -1864,6 +1933,7 @@
                     // minimise to taskbar
                     w.querySelector('.x').addEventListener('click', () => {
                         w.hidden = true;
+                        if (w.id === 'w-now') leaveRoom();
                         const b = document.createElement('button');
                         b.type = 'button';
                         b.className = 'btn min raised';
@@ -1901,6 +1971,20 @@
                     gfx: 'graphics.doc',
                     game: 'team_game.doc',
                 };
+                // the room only downloads when asked for, and closes (with its sound) on leaving
+                const room = document.getElementById('room');
+                const enter = document.getElementById('room-enter');
+                enter.addEventListener('click', () => {
+                    const f = document.createElement('iframe');
+                    f.src = 'room/index.html';
+                    f.title = 'A Beautiful Dream, a walkable 3D room';
+                    f.allow = 'autoplay; fullscreen';
+                    f.addEventListener('load', () => f.focus());
+                    room.replaceChildren(f);
+                });
+                function leaveRoom() {
+                    if (!room.contains(enter)) room.replaceChildren(enter);
+                }
                 function showTab(t) {
                     document
                         .querySelectorAll('[data-tab]')
