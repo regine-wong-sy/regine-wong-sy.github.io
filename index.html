@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta
             name="description"
-            content="Regine — Computer Science (RTIS) student at DigiPen Singapore. Pathfinding, game AI, collision and rendering in C++."
+            content="Regine — Computer Science (RTIS) student at DigiPen Singapore. C++ engines, real-time graphics, game AI and AI-powered applications."
         />
         <style>
             body {
@@ -946,6 +946,9 @@
                 <button class="btn tab raised" type="button" data-tab="game" aria-pressed="true">
                     team game
                 </button>
+                <button class="btn tab raised" type="button" data-tab="haze" aria-pressed="false">
+                    haze agent
+                </button>
                 <button class="btn tab raised" type="button" data-tab="path" aria-pressed="false">
                     pathfinding
                 </button>
@@ -994,9 +997,10 @@
                     <p class="name">Regine</p>
                     <p class="intro">
                         Hello! I'm Regine, a computer science student at DigiPen Singapore
-                        specialising in real-time interactive simulation. I write C++ for
-                        pathfinding, game AI, collision and rendering, and I'm looking for a
-                        software engineering internship for Summer 2027.
+                        specialising in real-time interactive simulation. I build C++ engine
+                        architecture and real-time graphics, plus AI-powered and full-stack
+                        apps, and I'm looking for a software engineering internship for Summer
+                        2027.
                     </p>
                 </div>
 
@@ -1078,13 +1082,45 @@
                             />
                         </span>
                     </span>
+                    <span class="chip" style="--c1: #1b4fc9; --c2: #a9c4ff" data-name="TypeScript" tabindex="0">
+                        <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" /></span>
+                    </span>
+                    <span class="chip" style="--c1: #0f8a6a; --c2: #9be5cf" data-name="SQL" tabindex="0">
+                        <span>SQL</span>
+                    </span>
+                    <span class="chip" style="--c1: #00859b; --c2: #8fe3f0" data-name="React" tabindex="0">
+                        <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" /></span>
+                    </span>
+                    <span class="chip" style="--c1: #3f8a1f; --c2: #bfe59b" data-name="Node.js" tabindex="0">
+                        <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" /></span>
+                    </span>
+                    <span class="chip" style="--c1: #2a2a33; --c2: #a3a2ae" data-name="Flask" tabindex="0">
+                        <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask" /></span>
+                    </span>
+                    <span class="chip" style="--c1: #2a4dff; --c2: #8fb0ff" data-name="PostgreSQL" tabindex="0">
+                        <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" /></span>
+                    </span>
                 </div>
 
                 <p class="label">currently learning</p>
                 <p class="intro">
-                    Backend development on
+                    Go, SQL, data structures and algorithms, and web servers on
                     <a href="https://www.boot.dev" target="_blank" rel="noopener">Boot.dev</a>.
                 </p>
+
+                </div>
+
+                <div class="scene" id="sExp">
+                <p class="label">experience</p>
+                <div class="edu">
+                    <div>
+                        <small>Apr–Aug 2023</small>
+                        <b>Rolls-Royce@NTU Corporate Laboratory</b>Intern, Electromechanical
+                        Systems Lab. Tested linear actuators for More Electric Aircraft research,
+                        analysed the data in MATLAB and Origin, and wrote the lab safety
+                        procedures.
+                    </div>
+                </div>
 
                 <p class="label">education</p>
                 <div class="edu">
@@ -1094,7 +1130,7 @@
                         Real-Time Interactive Simulation
                     </div>
                     <div>
-                        <small>diploma</small>
+                        <small>2020–2024</small>
                         <b>Temasek Polytechnic</b>Aerospace Electronics
                     </div>
                 </div>
@@ -1242,6 +1278,9 @@
                     <button class="btn raised" type="button" data-tab="game" aria-pressed="true">
                         team game
                     </button>
+                    <button class="btn raised" type="button" data-tab="haze" aria-pressed="false">
+                        haze agent
+                    </button>
                     <button class="btn raised" type="button" data-tab="path" aria-pressed="false">
                         pathfinding
                     </button>
@@ -1253,6 +1292,42 @@
                     </button>
                 </div>
                 <div class="pane sunken">
+                    <section class="project" data-panel="haze" hidden>
+                        <h3>Haze Agent</h3>
+                        <div class="meta">Python &middot; Flask &middot; React &middot; PostgreSQL &middot; Oct 2026</div>
+                        <dl class="write">
+                            <dt>WHAT IT IS</dt>
+                            <dd>
+                                A retrieval-augmented agent that answers haze questions using live
+                                Singapore PSI from my deployed Flask REST API and 13 guideline
+                                chunks in ChromaDB, citing a source for each recommendation.
+                            </dd>
+                            <dt>APPROACH</dt>
+                            <dd>
+                                A hand-written tool-calling loop, with the same tools exposed
+                                through an MCP server, so one codebase serves a Render-deployed web
+                                chat and MCP clients.
+                            </dd>
+                            <dt>REVIEW</dt>
+                            <dd>
+                                Every live conversation is logged to PostgreSQL. A React and
+                                TypeScript dashboard on a Node.js/Express API flags bad answers and
+                                tracks stats.
+                            </dd>
+                            <dt>OUTCOME</dt>
+                            <dd>
+                                Evaluation scores went from 8/10 to 9-10/10 over 10 test cases
+                                after adding prompt constraints that stop advice for different
+                                groups getting mixed. An embedding-based run scored 10/10.
+                            </dd>
+                        </dl>
+                        <div class="tags">
+                            <span class="raised">RAG</span>
+                            <span class="raised">MCP</span>
+                            <span class="raised">CHROMADB</span>
+                            <span class="raised">CLAUDE API</span>
+                        </div>
+                    </section>
                     <section class="project" data-panel="path" hidden>
                         <h3>A* pathfinding</h3>
                         <div class="meta">CS380 · C++ · course project</div>
@@ -1517,16 +1592,16 @@
                             </dd>
                             <dt>APPROACH</dt>
                             <dd>
-                                A small C++ framework (windows, framebuffers, meshes, lights,
-                                materials) running a set of demos: ray casting and ray tracing,
-                                Phong shading, environment mapping, reflection and refraction,
-                                normal mapping, a portal, and deferred shading with blur, edge and
-                                cartoon filters.
+                                A shared C++ framework (custom multi-window GLFW window manager, FBO
+                                wrappers, camera, lighting and material abstractions) running 12
+                                rendering techniques, including fragment-shader ray tracing, a GPU
+                                compute-shader raycaster, a deferred G-buffer, cubemap reflection
+                                and refraction, and blur, edge, cartoon and portal passes.
                             </dd>
                             <dt>OUTCOME</dt>
                             <dd>
-                                A Windows build anyone can download and run to flip through the
-                                demos.
+                                One desktop app that switches between the techniques live, side by
+                                side, with a Windows build anyone can download.
                             </dd>
                             <dt>LEARNED</dt>
                             <dd>
@@ -1640,9 +1715,11 @@
                                 </dd>
                                 <dt>MY ROLE</dt>
                                 <dd>
-                                    Tech lead and programmer. I wrote about half of the engine's
-                                    editor (roughly 8,000 lines, shared with two teammates) and the
-                                    whole undo/redo system. The next slides walk through it.
+                                    Technical lead. I designed CoreEngine, a custom C++ ECS with 14
+                                    dependency-enforced component types, and the animation state
+                                    machine behind player and enemy behaviour. I also wrote about
+                                    half of the level editor (roughly 8,000 lines, shared with two
+                                    teammates) and the whole undo/redo system.
                                 </dd>
                                 <dt>STACK</dt>
                                 <dd>
@@ -1811,9 +1888,9 @@
                     </p>
                     <p>
                         <b>AirDraw</b>
-                        <br />Webcam presentation tool in Unity. MediaPipe hand tracking lets you
-                        change slides and draw or erase 3D annotations with gestures. I was
-                        technical lead.
+                        <br />Gesture-controlled 3D presentation tool in Unity and C#, in progress. I
+                        lead a team of 6 engineers and built the MediaPipe hand-tracking input
+                        service and the 3D session replay system.
                     </p>
                     <p style="margin: 0">
                         <b>client-server app</b>
@@ -1835,7 +1912,7 @@
                         </p>
                         <p>
                             Based in Singapore (UTC+8). Engine,
-                            tools, graphics or backend.
+                            tools, graphics, backend or AI applications.
                         </p>
                         <div class="row">
                             <a class="btn raised" href="mailto:reginewong1809@gmail.com"
@@ -1966,6 +2043,7 @@
 
                 // project tabs (taskbar + window share state)
                 const titles = {
+                    haze: 'haze_agent.doc',
                     path: 'pathfinding.doc',
                     bt: 'game_ai.doc',
                     gfx: 'graphics.doc',
@@ -2629,7 +2707,7 @@
                     return Math.min(1, Math.max(0, 1 - d));
                 }
                 // focus values ease toward their target every frame, so blur and fade glide
-                const cur = { sAbout: 1, sSkills: 0 };
+                const cur = { sAbout: 1, sSkills: 0, sExp: 0 };
                 let focusRunning = false;
                 function updateFocus() {
                     if (!wide.matches) {
